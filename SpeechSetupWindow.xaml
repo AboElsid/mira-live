@@ -1,0 +1,51 @@
+<Window x:Class="Mira.Desktop.SpeechSetupWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="إعداد Microsoft Azure" Icon="mira.ico" Width="480" SizeToContent="Height" ResizeMode="NoResize"
+    WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+    Background="{DynamicResource Paper}" Foreground="{DynamicResource Ink}"
+    Language="ar-EG" FlowDirection="RightToLeft" FontFamily="{StaticResource UiFont}" UseLayoutRounding="True">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="46" ResizeBorderThickness="0" GlassFrameThickness="1" CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+    <Border Style="{StaticResource Card}" Margin="14" Padding="22,18,22,22">
+        <StackPanel>
+            <Grid Margin="0,0,0,10">
+                <TextBlock Text="إعداد Microsoft Azure" FontSize="20" FontWeight="ExtraBold" VerticalAlignment="Center" />
+                <Button Style="{StaticResource Action}" Content="✕" MinHeight="32" MinWidth="34" Padding="0"
+                        HorizontalAlignment="Right" IsCancel="True" WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="إغلاق" />
+            </Grid>
+            <TextBlock Text="هاتي المنطقة ومفتاح Speech من صفحة Keys and Endpoint لمورد Speech في Azure."
+                       Margin="0,0,0,16" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource Muted}" LineHeight="20" />
+
+            <Label x:Name="IdentifierLabel" Content="المنطقة (Region)" Padding="0,0,0,6" FontWeight="SemiBold"
+                   Target="{Binding ElementName=Identifier}" />
+            <TextBox x:Name="Identifier" Style="{StaticResource SearchBox}" Tag="مثال: westeurope"
+                     MinHeight="40" FontSize="14.5" FlowDirection="LeftToRight"
+                     AutomationProperties.LabeledBy="{Binding ElementName=IdentifierLabel}" />
+
+            <StackPanel Margin="0,14,0,0">
+                <Label x:Name="KeyLabel" Content="مفتاح Speech" Padding="0,0,0,6" FontWeight="SemiBold"
+                       Target="{Binding ElementName=Secret}" />
+                <Border Background="{DynamicResource Field}" BorderBrush="{DynamicResource BorderLine}"
+                        BorderThickness="1" CornerRadius="11" Padding="10,6">
+                    <PasswordBox x:Name="Secret" Background="Transparent" BorderThickness="0"
+                                 Foreground="{DynamicResource Ink}" CaretBrush="{DynamicResource Green}"
+                                 MinHeight="28" FontSize="14.5" VerticalContentAlignment="Center" FlowDirection="LeftToRight"
+                                 AutomationProperties.LabeledBy="{Binding ElementName=KeyLabel}" />
+                </Border>
+                <TextBlock Text="المفتاح المكتوب هنا بيفضل في الذاكرة لحد ما تقفلي ميرا." Margin="0,7,0,0"
+                           FontSize="12.5" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" />
+            </StackPanel>
+
+            <TextBlock x:Name="Feedback" Margin="0,10,0,0" FontSize="13" Foreground="{DynamicResource Danger}"
+                       TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+                <Button Style="{StaticResource Action}" Content="إلغاء" IsCancel="True" MinWidth="80" Margin="0,0,8,0" />
+                <Button Style="{StaticResource Primary}" Content="حفظ الإعداد" IsDefault="True" MinHeight="42"
+                        FontSize="14.5" MinWidth="125" Click="SaveClicked" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

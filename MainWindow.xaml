@@ -1,0 +1,284 @@
+<Window x:Class="Mira.Desktop.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="ميرا" Icon="mira.ico" Width="1100" Height="770" MinWidth="720" MinHeight="560"
+    WindowStartupLocation="CenterScreen" Background="{DynamicResource Paper}" Foreground="{DynamicResource Ink}"
+    Language="ar-EG" FlowDirection="RightToLeft" FontFamily="{StaticResource UiFont}" UseLayoutRounding="True"
+    StateChanged="WindowStateChanged" KeyDown="WindowKeyDown" Closing="WindowClosing">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="58" ResizeBorderThickness="6" GlassFrameThickness="1" CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+    <Grid x:Name="RootGrid" Margin="24,14,24,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Full Header -->
+        <Grid x:Name="FullHeader" Margin="0,0,0,18">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <Border Width="48" Height="48" CornerRadius="15" Background="{DynamicResource Forest}">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" FlowDirection="LeftToRight">
+                        <Border x:Name="Bar1" Width="3.5" Height="10" CornerRadius="2" Background="{DynamicResource Lime}" Margin="1.8,0" VerticalAlignment="Center" />
+                        <Border x:Name="Bar2" Width="3.5" Height="18" CornerRadius="2" Background="{DynamicResource Lime}" Margin="1.8,0" VerticalAlignment="Center" />
+                        <Border x:Name="Bar3" Width="3.5" Height="26" CornerRadius="2" Background="{DynamicResource Lime}" Margin="1.8,0" VerticalAlignment="Center" />
+                        <Border x:Name="Bar4" Width="3.5" Height="18" CornerRadius="2" Background="{DynamicResource Lime}" Margin="1.8,0" VerticalAlignment="Center" />
+                        <Border x:Name="Bar5" Width="3.5" Height="10" CornerRadius="2" Background="{DynamicResource Lime}" Margin="1.8,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="ميرا" FontSize="26" FontWeight="ExtraBold" LineHeight="28" />
+                    <TextBlock Text="كتابة فورية ذكية للمحادثات" FontSize="12" Foreground="{DynamicResource Muted}" Margin="0,-2,0,0" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        WindowChrome.IsHitTestVisibleInChrome="True">
+                <Button x:Name="CompactButton" Style="{StaticResource Action}" Content="شريط عائم"
+                        MinHeight="36" Padding="13,4" Click="ToggleCompactClicked" Margin="0,0,8,0"
+                        ToolTip="وضع الشريط العائم فوق النوافذ (Ctrl+M)" />
+                <Button x:Name="ThemeButton" Style="{StaticResource Action}" Content="الوضع الليلي"
+                        MinHeight="36" Padding="13,4" Click="ToggleThemeClicked" Margin="0,0,10,0"
+                        ToolTip="تبديل الوضع الليلي / النهاري (Ctrl+D)" />
+                <Border x:Name="StatePill" Background="{DynamicResource GreenSoft}" BorderBrush="{DynamicResource GreenBorder}"
+                        BorderThickness="1" CornerRadius="18" Padding="13,6" Margin="0,0,12,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse x:Name="StateDot" Width="8" Height="8" Fill="{DynamicResource Green}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                        <TextBlock x:Name="StateLabel" Text="جاهزة" FontSize="13" FontWeight="Bold"
+                                   Foreground="{DynamicResource Green}" AutomationProperties.LiveSetting="Polite" />
+                    </StackPanel>
+                </Border>
+                <Button Style="{StaticResource Action}" Content="─" MinHeight="34" MinWidth="36" Padding="0"
+                        Click="MinimizeClicked" ToolTip="تصغير" Margin="0,0,5,0" />
+                <Button x:Name="MaximizeButton" Style="{StaticResource Action}" Content="▢" MinHeight="34" MinWidth="36" Padding="0"
+                        Click="MaximizeClicked" ToolTip="تكبير / استعادة" Margin="0,0,5,0" />
+                <Button Style="{StaticResource Action}" Content="✕" MinHeight="34" MinWidth="36" Padding="0"
+                        Click="CloseClicked" ToolTip="إغلاق" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Compact Floating Overlay Header -->
+        <Grid x:Name="CompactHeader" Visibility="Collapsed" Margin="0,0,0,8" Background="Transparent"
+              MouseLeftButtonDown="CompactHeaderDrag" Cursor="SizeAll">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Ellipse x:Name="CompactDot" Width="8" Height="8" Fill="{DynamicResource Green}" Margin="4,0,8,0" VerticalAlignment="Center" />
+                <TextBlock x:Name="CompactStateLabel" Text="ميرا · جاهزة" FontSize="13" FontWeight="Bold"
+                           Foreground="{DynamicResource Muted}" VerticalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" WindowChrome.IsHitTestVisibleInChrome="True">
+                <Button x:Name="CompactStartButton" Style="{StaticResource Primary}" Content="ابدأي"
+                        MinHeight="30" FontSize="13" Padding="13,2" Click="StartClicked" Margin="0,0,6,0" />
+                <Button Style="{StaticResource Action}" Content="−" MinHeight="30" MinWidth="30" Padding="4,2"
+                        Click="SmallerClicked" AutomationProperties.Name="تصغير الخط" Margin="0,0,4,0" />
+                <Button Style="{StaticResource Action}" Content="+" MinHeight="30" MinWidth="30" Padding="4,2"
+                        Click="LargerClicked" AutomationProperties.Name="تكبير الخط" Margin="0,0,6,0" />
+                <Button Style="{StaticResource Action}" Content="توسيع" MinHeight="30" FontSize="13" Padding="10,2"
+                        Click="ToggleCompactClicked" ToolTip="الرجوع للوضع الكامل (Ctrl+M)" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Main Body -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="SidebarColumn" Width="272" />
+                <ColumnDefinition x:Name="GapColumn" Width="18" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Sidebar Control Dock -->
+            <ScrollViewer x:Name="SidebarScroll" Grid.Column="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+              <StackPanel>
+                <Border Background="{DynamicResource Forest}" BorderBrush="{DynamicResource ForestBorder}" BorderThickness="1" CornerRadius="22" Padding="18">
+                    <StackPanel>
+                        <TextBlock Text="مصدر الصوت" Foreground="{DynamicResource OnForestMuted}" FontSize="12.5" FontWeight="SemiBold" />
+                        <ComboBox x:Name="SourceChoice" Style="{StaticResource ForestComboBox}" SelectedIndex="0" Margin="0,6,0,14"
+                                  AutomationProperties.Name="مصدر الصوت" SelectionChanged="SourceChanged">
+                            <ComboBoxItem Content="ديسكورد" />
+                            <ComboBoxItem Content="صوت الجهاز كله" />
+                            <ComboBoxItem Content="الميكروفون" />
+                        </ComboBox>
+
+                        <TextBlock Text="محرك الكتابة" Foreground="{DynamicResource OnForestMuted}" FontSize="12.5" FontWeight="SemiBold" />
+                        <ComboBox x:Name="EngineChoice" Style="{StaticResource ForestComboBox}" SelectedIndex="0" Margin="0,6,0,12"
+                                  AutomationProperties.Name="محرك الكتابة" SelectionChanged="EngineChanged">
+                            <ComboBoxItem Content="ميرا المحلي" />
+                            <ComboBoxItem Content="جوجل عبر Chrome" />
+                            <ComboBoxItem Content="Microsoft Azure" />
+                        </ComboBox>
+
+                        <StackPanel x:Name="LanguagePanel" Visibility="Collapsed" Margin="0,0,0,12">
+                            <TextBlock Text="اللغة / اللهجة" Foreground="{DynamicResource OnForestMuted}" FontSize="12.5" FontWeight="SemiBold" />
+                            <ComboBox x:Name="LanguageChoice" Style="{StaticResource ForestComboBox}" SelectedIndex="0" Margin="0,6,0,0"
+                                      AutomationProperties.Name="اللغة" SelectionChanged="LanguageChanged">
+                                <ComboBoxItem Content="العربية (مصري)" Tag="ar-EG" />
+                                <ComboBoxItem Content="العربية (فصحى / سعودي)" Tag="ar-SA" />
+                                <ComboBoxItem Content="English (US)" Tag="en-US" />
+                            </ComboBox>
+                        </StackPanel>
+
+                        <Button x:Name="EngineSettingsButton" Style="{StaticResource ForestAction}" Content="إعداد الخدمة" Click="EditEngineSettings"
+                                Margin="0,0,0,12" Visibility="Collapsed" />
+
+                        <Button x:Name="StartButton" Style="{StaticResource Primary}" Content="ابدأي الكتابة" Click="StartClicked"
+                                ToolTip="اختصار سريع: F9 أو Ctrl+Shift+M" />
+
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ProgressBar x:Name="AudioLevel" Style="{StaticResource MeterStyle}" Minimum="0" Maximum="1"
+                                         AutomationProperties.Name="مستوى الصوت" VerticalAlignment="Center" />
+                            <TextBlock x:Name="SessionTimerText" Grid.Column="1" Text="00:00" FontSize="11.5" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource OnForestMuted}" Margin="10,0,0,0" VerticalAlignment="Center"
+                                       Visibility="Collapsed" />
+                        </Grid>
+
+                        <TextBlock x:Name="CaptureHint" Text="افتحي مكالمة في تطبيق ديسكورد على الكمبيوتر."
+                                   Foreground="{DynamicResource OnForestMuted}" FontSize="12.5" TextWrapping="Wrap"
+                                   Margin="0,12,0,0" LineHeight="19" AutomationProperties.LiveSetting="Polite" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Padding="16,15" Margin="0,14,0,0">
+                    <StackPanel>
+                        <CheckBox x:Name="Pinned" Style="{StaticResource ToggleSwitch}" Content="تثبيت فوق النوافذ" MinHeight="32"
+                                  Checked="TogglePinned" Unchecked="TogglePinned" />
+                        <Border Height="1" Background="{DynamicResource BorderLine}" Margin="0,11,0,12" />
+                        <TextBlock x:Name="EngineTitle" Text="الكتابة على الجهاز" FontWeight="Bold" FontSize="14" />
+                        <TextBlock x:Name="EngineDetails" Text="ميرا بتحوّل الصوت لنص من غير إنترنت." Foreground="{DynamicResource Muted}"
+                                   FontSize="12.5" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="19" />
+                    </StackPanel>
+                </Border>
+              </StackPanel>
+            </ScrollViewer>
+
+            <!-- Live Transcript Card -->
+            <Border x:Name="TranscriptCard" Grid.Column="2" Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Transcript Toolbar -->
+                    <Grid x:Name="TranscriptHeader" Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="النص المباشر" FontWeight="ExtraBold" FontSize="21" VerticalAlignment="Center" />
+                            <Border x:Name="LineCountBadge" Background="{DynamicResource Field}" BorderBrush="{DynamicResource BorderLine}"
+                                    BorderThickness="1" CornerRadius="10" Padding="8,2" Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed">
+                                <TextBlock x:Name="LineCountText" Text="0 سطر" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Muted}" />
+                            </Border>
+                        </StackPanel>
+
+                        <TextBox x:Name="SearchBox" Grid.Column="1" Style="{StaticResource SearchBox}" Tag="بحث في الكلام… (Ctrl+F)"
+                                 Margin="14,0" MinWidth="130" MaxWidth="260" HorizontalAlignment="Stretch"
+                                 TextChanged="SearchTextChanged" />
+
+                        <StackPanel Grid.Column="2" Orientation="Horizontal">
+                            <Button x:Name="CopyButton" Style="{StaticResource Action}" Content="نسخ" Click="CopyClicked" IsEnabled="False" />
+                            <Button x:Name="SaveButton" Style="{StaticResource Action}" Content="حفظ" Click="SaveClicked" IsEnabled="False" Margin="6,0,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Transcript Reading Canvas -->
+                    <Border Grid.Row="1" Background="{DynamicResource Field}" CornerRadius="16" BorderThickness="1" BorderBrush="{DynamicResource BorderLine}">
+                        <Grid>
+                            <StackPanel x:Name="EmptyState" Margin="20" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock Text="الكلام هيظهر هنا فورًا" Foreground="{DynamicResource Muted}" FontSize="20" FontWeight="Bold" TextAlignment="Center" />
+                                <TextBlock Text="اضغطي «ابدأي الكتابة» أو F9 للبدء" Foreground="{DynamicResource Muted}" FontSize="13" Opacity="0.78"
+                                           TextAlignment="Center" Margin="0,6,0,0" />
+                            </StackPanel>
+
+                            <ScrollViewer x:Name="TranscriptScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                          ScrollChanged="OnTranscriptScrolled" AutomationProperties.Name="سجل الكلام">
+                                <StackPanel Margin="16,12,16,14">
+                                    <ItemsControl x:Name="HistoryItems" ItemsSource="{Binding HistoryView}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border CornerRadius="12" Padding="12,9" Margin="0,3" Background="Transparent">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Style.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter Property="Background" Value="{DynamicResource LineHover}" />
+                                                                </Trigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <Border.ContextMenu>
+                                                        <ContextMenu FlowDirection="RightToLeft">
+                                                            <MenuItem Header="نسخ السطر ده" Click="CopyLineClicked" />
+                                                        </ContextMenu>
+                                                    </Border.ContextMenu>
+                                                    <StackPanel>
+                                                        <TextBlock Text="{Binding TimeLabel}" FontSize="11.5" FontWeight="SemiBold"
+                                                                   Foreground="{DynamicResource Muted}" Opacity="0.85" />
+                                                        <TextBlock Text="{Binding Text}" FontFamily="{StaticResource CaptionFontFamily}"
+                                                                   FontSize="{Binding DataContext.CaptionFont, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                                   TextWrapping="Wrap" Margin="0,3,0,0" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <Border x:Name="DraftBubble" Visibility="Collapsed" CornerRadius="14" Background="{DynamicResource GreenSoft}"
+                                            BorderBrush="{DynamicResource GreenBorder}" BorderThickness="1" Margin="0,8,0,6" Padding="14,10">
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Ellipse Width="6.5" Height="6.5" Fill="{DynamicResource Green}" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                                <TextBlock Text="نص مبدئي مباشر" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource Green}" />
+                                            </StackPanel>
+                                            <TextBlock x:Name="DraftText" FontFamily="{StaticResource CaptionFontFamily}"
+                                                       Foreground="{DynamicResource Green}" TextWrapping="Wrap"
+                                                       FontSize="{Binding CaptionFont}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <!-- Floating Toast Feedback -->
+                            <Border x:Name="ToastBanner" Visibility="Collapsed" VerticalAlignment="Bottom" HorizontalAlignment="Center"
+                                    Margin="0,0,0,14" Background="{DynamicResource Forest}" BorderBrush="{DynamicResource ForestBorder}"
+                                    BorderThickness="1" CornerRadius="16" Padding="14,7" IsHitTestVisible="False">
+                                <TextBlock x:Name="ToastText" Foreground="White" FontSize="13" FontWeight="SemiBold" />
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Footer Controls -->
+                    <Grid x:Name="TranscriptFooter" Grid.Row="2" Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Style="{StaticResource Action}" Content="−" FontSize="17" MinWidth="36" MinHeight="34" Padding="8,2"
+                                    Click="SmallerClicked" AutomationProperties.Name="تصغير الخط" />
+                            <TextBlock Text="{Binding CaptionFont}" Foreground="{DynamicResource Muted}" FontWeight="Bold"
+                                       Margin="10,0" VerticalAlignment="Center" />
+                            <Button Style="{StaticResource Action}" Content="+" FontSize="17" MinWidth="36" MinHeight="34" Padding="8,2"
+                                    Click="LargerClicked" AutomationProperties.Name="تكبير الخط" />
+                        </StackPanel>
+                        <Button x:Name="LatestButton" Grid.Column="1" Style="{StaticResource Action}" Content="↓ آخر الكلام"
+                                HorizontalAlignment="Center" MinHeight="34" Visibility="Hidden" Click="LatestClicked" />
+                        <Button x:Name="ClearButton" Grid.Column="2" Style="{StaticResource Action}" Content="مسح النص"
+                                MinHeight="34" Click="ClearClicked" IsEnabled="False" />
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>Mira</AssemblyName>
+    <RootNamespace>Mira.Desktop</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>mira.ico</ApplicationIcon>
+    <Version>2.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.CognitiveServices.Speech" Version="1.53.1" GeneratePathProperty="true" />
+    <EmbeddedResource Include="Transcription\ChromeSpeech.js" LogicalName="Mira.ChromeSpeech.js" />
+    <Resource Include="mira.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="runtime\**;tests\**" />
+    <Compile Remove="tests\**" />
+    <Content Include="runtime\*.dll" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="runtime\*.txt" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="..\app\src\main\assets\moonshine-ar\*" Link="models\ar\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <None Update="README.md" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="$(PkgMicrosoft_CognitiveServices_Speech)\LICENSE.txt" Link="licenses\AzureSpeech-LICENSE.txt" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" Condition="Exists('$(PkgMicrosoft_CognitiveServices_Speech)\LICENSE.txt')" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(SelfContained)' == 'true'">
+    <Content Include="$(NetCoreRoot)LICENSE.txt" Link="licenses\DotNet-LICENSE.txt" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" Condition="Exists('$(NetCoreRoot)LICENSE.txt')" />
+    <Content Include="$(NetCoreRoot)ThirdPartyNotices.txt" Link="licenses\DotNet-ThirdPartyNotices.txt" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" Condition="Exists('$(NetCoreRoot)ThirdPartyNotices.txt')" />
+  </ItemGroup>
+</Project>
