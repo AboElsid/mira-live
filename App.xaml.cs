@@ -13,45 +13,45 @@ public partial class App : Application
 
         if (dark)
         {
-            Set("Paper", "#0B0F0E");
-            Set("Surface", "#121917");
-            Set("Field", "#0E1412");
-            Set("BorderLine", "#21302A");
-            Set("Ink", "#F1F7F4");
-            Set("PrimaryInk", "#0B1A13");
-            Set("Muted", "#8AA397");
-            Set("Forest", "#101E19");
-            Set("ForestControl", "#192D25");
-            Set("ForestBorder", "#2B4A3E");
-            Set("Lime", "#B8F25A");
-            Set("Danger", "#F05252");
-            Set("Green", "#6EE7B7");
-            Set("GreenSoft", "#132B22");
-            Set("GreenBorder", "#255E48");
-            Set("LineHover", "#17221E");
-            Set("OnForestMuted", "#A3C2B4");
-            Set("ScrollThumb", "#2F453C");
+            Set("Paper", "#0D090A");
+            Set("Surface", "#161012");
+            Set("Field", "#110C0D");
+            Set("BorderLine", "#301E22");
+            Set("Ink", "#F8F1F2");
+            Set("PrimaryInk", "#FFFFFF");
+            Set("Muted", "#A89196");
+            Set("Forest", "#1E0D11");
+            Set("ForestControl", "#2D141A");
+            Set("ForestBorder", "#4F232D");
+            Set("Lime", "#FF334B");
+            Set("Danger", "#B91C1C");
+            Set("Green", "#FF7588");
+            Set("GreenSoft", "#291117");
+            Set("GreenBorder", "#5E2230");
+            Set("LineHover", "#1E1316");
+            Set("OnForestMuted", "#D4B4BA");
+            Set("ScrollThumb", "#472A31");
         }
         else
         {
-            Set("Paper", "#EEF2EE");
+            Set("Paper", "#F5EFEF");
             Set("Surface", "#FFFFFF");
-            Set("Field", "#F6F8F6");
-            Set("BorderLine", "#DCE4DE");
-            Set("Ink", "#13231B");
-            Set("PrimaryInk", "#0E241A");
-            Set("Muted", "#5C7267");
-            Set("Forest", "#0F291E");
-            Set("ForestControl", "#193B2D");
-            Set("ForestBorder", "#2B5644");
-            Set("Lime", "#C7F464");
-            Set("Danger", "#E5484D");
-            Set("Green", "#16794B");
-            Set("GreenSoft", "#E4F5EC");
-            Set("GreenBorder", "#A8DEC2");
-            Set("LineHover", "#EDF4F0");
-            Set("OnForestMuted", "#B8D4C5");
-            Set("ScrollThumb", "#C2CFC7");
+            Set("Field", "#FAF5F6");
+            Set("BorderLine", "#E8D8DC");
+            Set("Ink", "#211114");
+            Set("PrimaryInk", "#FFFFFF");
+            Set("Muted", "#755A60");
+            Set("Forest", "#240B10");
+            Set("ForestControl", "#38121A");
+            Set("ForestBorder", "#5C212E");
+            Set("Lime", "#E6243E");
+            Set("Danger", "#991B1B");
+            Set("Green", "#C81E38");
+            Set("GreenSoft", "#FDE8EC");
+            Set("GreenBorder", "#F5B8C3");
+            Set("LineHover", "#F9ECEF");
+            Set("OnForestMuted", "#DFC2C8");
+            Set("ScrollThumb", "#D4B8BF");
         }
     }
 }

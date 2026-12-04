@@ -6,24 +6,24 @@
         <FontFamily x:Key="UiFont">Cairo, IBM Plex Sans Arabic, Tajawal, Segoe UI Variable Display, Segoe UI</FontFamily>
         <FontFamily x:Key="CaptionFontFamily">IBM Plex Sans Arabic, Cairo, Tajawal, Segoe UI Variable Text, Segoe UI</FontFamily>
 
-        <SolidColorBrush x:Key="Paper" Color="#EEF2EE" />
-        <SolidColorBrush x:Key="Surface" Color="#FFFFFF" />
-        <SolidColorBrush x:Key="Field" Color="#F6F8F6" />
-        <SolidColorBrush x:Key="BorderLine" Color="#DCE4DE" />
-        <SolidColorBrush x:Key="Ink" Color="#13231B" />
-        <SolidColorBrush x:Key="PrimaryInk" Color="#0E241A" />
-        <SolidColorBrush x:Key="Muted" Color="#5C7267" />
-        <SolidColorBrush x:Key="Forest" Color="#0F291E" />
-        <SolidColorBrush x:Key="ForestControl" Color="#193B2D" />
-        <SolidColorBrush x:Key="ForestBorder" Color="#2B5644" />
-        <SolidColorBrush x:Key="Lime" Color="#C7F464" />
-        <SolidColorBrush x:Key="Danger" Color="#E5484D" />
-        <SolidColorBrush x:Key="Green" Color="#16794B" />
-        <SolidColorBrush x:Key="GreenSoft" Color="#E4F5EC" />
-        <SolidColorBrush x:Key="GreenBorder" Color="#A8DEC2" />
-        <SolidColorBrush x:Key="LineHover" Color="#EDF4F0" />
-        <SolidColorBrush x:Key="OnForestMuted" Color="#B8D4C5" />
-        <SolidColorBrush x:Key="ScrollThumb" Color="#C2CFC7" />
+        <SolidColorBrush x:Key="Paper" Color="#0D090A" />
+        <SolidColorBrush x:Key="Surface" Color="#161012" />
+        <SolidColorBrush x:Key="Field" Color="#110C0D" />
+        <SolidColorBrush x:Key="BorderLine" Color="#301E22" />
+        <SolidColorBrush x:Key="Ink" Color="#F8F1F2" />
+        <SolidColorBrush x:Key="PrimaryInk" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="Muted" Color="#A89196" />
+        <SolidColorBrush x:Key="Forest" Color="#1E0D11" />
+        <SolidColorBrush x:Key="ForestControl" Color="#2D141A" />
+        <SolidColorBrush x:Key="ForestBorder" Color="#4F232D" />
+        <SolidColorBrush x:Key="Lime" Color="#FF334B" />
+        <SolidColorBrush x:Key="Danger" Color="#B91C1C" />
+        <SolidColorBrush x:Key="Green" Color="#FF7588" />
+        <SolidColorBrush x:Key="GreenSoft" Color="#291117" />
+        <SolidColorBrush x:Key="GreenBorder" Color="#5E2230" />
+        <SolidColorBrush x:Key="LineHover" Color="#1E1316" />
+        <SolidColorBrush x:Key="OnForestMuted" Color="#D4B4BA" />
+        <SolidColorBrush x:Key="ScrollThumb" Color="#472A31" />
 
         <Style TargetType="TextBlock">
             <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
@@ -306,7 +306,7 @@
         <Style x:Key="MeterStyle" TargetType="ProgressBar">
             <Setter Property="Height" Value="6" />
             <Setter Property="Foreground" Value="{DynamicResource Lime}" />
-            <Setter Property="Background" Value="#254738" />
+            <Setter Property="Background" Value="#3B1820" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ProgressBar">
