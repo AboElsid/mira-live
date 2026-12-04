@@ -160,8 +160,19 @@ tests\bin\Release\net8.0-windows\Mira.Desktop.Tests.exe ui preview.png
 
 ---
 
+<div dir="rtl">
+
+## 🌟 مشاريع أخرى من **Dr.AD - AD STUDIO**
+
+- **[AD-DM](https://github.com/AboElsid/AD-DM)** — مدير تحميلات Native لويندوز بـ Rust مع `yt-dlp` و`FFmpeg` وإضافة متصفح Chrome/Edge.
+- **[AD-Quran](https://github.com/AboElsid/AD-Quran)** — تطبيق القرآن الكريم والبودكاست الإسلامي لويندوز بـ Rust بدون إعلانات مع الختمة الذكية والأذكار ومواقيت الصلاة.
+
+</div>
+
+---
+
 <div align="center">
 
-Crafted with ❤️ by **Dr.AD - AD STUDIO** · Open Source Live Captioning for Windows 11
+Crafted with ❤️ by **Dr.AD - AD STUDIO** · Open Source Live Captioning for Windows 11 & Android
 
 </div>
