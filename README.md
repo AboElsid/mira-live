@@ -9,7 +9,7 @@
 [![Release](https://img.shields.io/github/v/release/AboElsid/mira-desktop?style=for-the-badge&color=C7F464&labelColor=0F291E&logo=github)](https://github.com/AboElsid/mira-desktop/releases/latest)
 [![Platform](https://img.shields.io/badge/Windows_11-x64-173F2E?style=for-the-badge&logo=windows&logoColor=C7F464)](https://github.com/AboElsid/mira-desktop/releases/latest)
 [![.NET 8](https://img.shields.io/badge/.NET_8-WPF-0F291E?style=for-the-badge&logo=dotnet&logoColor=C7F464)](#build-from-source)
-[![Languages](https://img.shields.io/badge/العربية_المصرية_%7C_فصحى_%7C_EN-16794B?style=for-the-badge)](#محركات-الكتابة)
+[![Languages](https://img.shields.io/badge/ARABIC_%7C_ENGLISH-16794B?style=for-the-badge)](#محركات-الكتابة)
 
 <br />
 
