@@ -1,31 +1,122 @@
-# ميرا للكمبيوتر
+<div align="center">
 
-ميرا بتعرض الكلام العربي أثناء المحادثة. نسخة ويندوز 11 بتشتغل على أجهزة x64، وملفات التشغيل والنموذج المحلي موجودة في نفس الحزمة.
+<img src="assets/icon.png" alt="Mira Desktop Icon" width="108" />
 
-1. فكّي ضغط الحزمة كاملة وشغّلي `Mira.exe` من المجلد الناتج.
-2. افتحي المكالمة في تطبيق ديسكورد، واختاري **ديسكورد** في ميرا. لو عايزة تكتبي كلام من الغرفة، اختاري **الميكروفون**.
-3. اختاري **ميرا المحلي** أو **جوجل عبر Chrome** أو **Microsoft Azure** من **محرك الكتابة** واضغطي **ابدأي الكتابة**. لتبديل المحرك، أوقفي الكتابة واختاري المحرك التاني. السجل بيفضل موجود.
-4. الكلام اللي لسه بيتكتب بيظهر تحت **نص مبدئي**. زر **آخر الكلام** يرجّعك لآخر سطر لو رجعتي تقري سطور أقدم.
-5. تقدري تكبّري الخط أو تثبّتي ميرا فوق ديسكورد. احفظي النص كملف أو انسخيه قبل ما تقفلي البرنامج لو عايزة ترجعي له.
+# ميرا للكمبيوتر · Mira Desktop
 
-## الكتابة مع جوجل
+### كتابة فورية ذكية للمحادثات والصوت على ويندوز 11 — مجانية، سريعة، وتصميم Obsidian عصري
 
-اختاري **جوجل عبر Chrome** واضغطي **ابدأي الكتابة**. ميرا تستخدم التعرف على الكلام في Chrome بالعربي المصري. الطريقة تحتاج إنترنت وChrome إصدار 135 أو أحدث، وتشتغل من غير حساب Google Cloud أو تسجيل دخول. Chrome بيشتغل في الخلفية بياخد صوت المصدر المختار، والكتابة بتظهر في نافذة ميرا. [دعم مصادر الصوت في Chrome](https://developer.chrome.com/blog/chrome-135-beta#add_mediastreamtrack_support_to_the_web_speech_api)
+[![Release](https://img.shields.io/github/v/release/AboElsid/mira-desktop?style=for-the-badge&color=C7F464&labelColor=0F291E&logo=github)](https://github.com/AboElsid/mira-desktop/releases/latest)
+[![Platform](https://img.shields.io/badge/Windows_11-x64-173F2E?style=for-the-badge&logo=windows&logoColor=C7F464)](https://github.com/AboElsid/mira-desktop/releases/latest)
+[![.NET 8](https://img.shields.io/badge/.NET_8-WPF-0F291E?style=for-the-badge&logo=dotnet&logoColor=C7F464)](#build-from-source)
+[![Languages](https://img.shields.io/badge/العربية_المصرية_%7C_فصحى_%7C_EN-16794B?style=for-the-badge)](#محركات-الكتابة)
 
-## تفعيل Microsoft Azure
+<br />
 
-1. من حساب Azure جهّزي مورد **Speech**. من صفحة **Keys and Endpoint** هاتي مفتاح المورد والمنطقة، مثل `westeurope`. [دليل Microsoft](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/get-started-speech-to-text)
-2. في ميرا اختاري **Microsoft Azure** ثم **إعداد الخدمة** واكتبي المنطقة والمفتاح. المفتاح المكتوب في ميرا بيفضل في ذاكرة الجلسة. تكاملات التشغيل الآلي تقدر توفره بمتغير البيئة `MIRA_AZURE_SPEECH_KEY`.
+**[⬇️ تحميل أحدث نسخة جاهزة (Mira v2.0.0 — Windows x64)](https://github.com/AboElsid/mira-desktop/releases/latest)**
 
-المحرك المحلي هو الاختيار عند فتح البرنامج. مع جوجل أو مايكروسوفت، صوت المصدر المختار بيتبعت للخدمة اللي شغّلتيها أثناء جلسة الكتابة. [تسعير Microsoft](https://azure.microsoft.com/pricing/details/cognitive-services/speech-services/)
+<br />
 
-## Build from source
+<img src="assets/preview.png" alt="Mira Desktop Obsidian UI Preview" width="900" />
 
-Mira uses C# and WPF on .NET 8. The Discord source uses WASAPI process loopback with the Discord desktop process tree. The microphone uses the default Windows capture endpoint. The engine choices are Moonshine on-device, Chrome Web Speech and the Azure Speech SDK. The Chrome adapter serves a private WebSocket on the loopback interface for each active session. [Microsoft Application Loopback sample](https://learn.microsoft.com/en-us/samples/microsoft/windows-classic-samples/applicationloopbackaudio-sample/) · [Moonshine Voice API](https://moonshine-voice.readthedocs.io/en/latest/api/classes/)
+</div>
 
-From the repository root on Windows x64, with .NET SDK 8 installed:
+---
 
+<div dir="rtl">
+
+## ✨ ليه ميرا؟
+
+**ميرا** برنامج خفيف ومجاني لويندوز 11 بيحوّل الكلام المباشر لنص فوري قدامك أثناء المكالمات أو الفيديوهات — سواء من **ديسكورد** أو **صوت الجهاز كله** (يوتيوب، ألعاب، Zoom، Meet) أو **الميكروفون** — بدقة عالية جدًا في **العامية المصرية** والفصحى والإنجليزية.
+
+### 🚀 أبرز المميزات
+
+- **🎧 3 مصادر صوت فورية:**
+  - **ديسكورد مباشرة** (WASAPI Process Loopback — بيلقط صوت ديسكورد لوحده من غير صوت الألعاب أو البرامج التانية).
+  - **صوت الجهاز كله** (لأي فيديو، بث مباشر، لعبة، أو مكالمة متصفح).
+  - **الميكروفون** (لالتقاط الكلام من الغرفة).
+- **🎨 واجهة Obsidian Emerald متكاملة:**
+  - نافذة حتة واحدة من غير شريط ويندوز التقليدي، خط **Cairo** للواجهة و**IBM Plex Sans Arabic** للنص المباشر.
+  - تبديل فوري بين **الوضع الليلي** و**الوضع النهاري** (`Ctrl+D`).
+  - **Equalizer حي** بيتحرك مع الصوت + عدّاد مدة الجلسة.
+- **🪟 وضع الشريط العائم (Floating Overlay):**
+  - بضغطة واحدة (`Ctrl+M`) ميرا بتتحول لشريط ترجمة مصغّر مثبّت فوق ديسكورد أو الألعاب وتقدر تسحبه لأي مكان في الشاشة.
+- **🛡️ استقرار عالي ومراقب تلقائي (Watchdog):**
+  - إنعاش تلقائي سريع لو محرك جوجل هنّج أو النت فصل لحظة، مع **إنقاذ تلقائي للنص المبدئي** عشان ولا جملة تضيع.
+  - يعمل مع **Google Chrome** أو **Microsoft Edge** (إصدار 135+) تلقائيًا.
+- **🔍 أدوات قراءة وتصدير احترافية:**
+  - **بحث فوري** جوه سجل الكلام (`Ctrl+F`).
+  - تصدير النص بصيغ **`.txt` عادي**، **`.txt` بالتوقيت**، أو ملف ترجمة **`.srt`**.
+  - كليك يمين على أي سطر لنسخه فورًا + حفظ تلقائي لكل إعداداتك بين الجلسات.
+
+---
+
+## 🧠 محركات الكتابة
+
+| المحرك | التكلفة | الإنترنت | اللهجات / اللغات | الميزة الأساسية |
+| :--- | :---: | :---: | :--- | :--- |
+| **جوجل عبر Chrome / Edge** ⭐ | **مجاني 100%** | مطلوب | مصري · فصحى/سعودي · English | أعلى دقة مجانية من غير حساب أو فيزا + Watchdog ضد التجميد |
+| **ميرا المحلي (Moonshine)** | **مجاني 100%** | **لا يحتاج** | عربي | خصوصية كاملة وأوفلاين 100% على جهازك |
+| **Microsoft Azure Speech** | باقة مجانية F0 (5 ساعات/شهر) | مطلوب | مصري · فصحى/سعودي · English | خيار سحابي إضافي بمفتاح Azure الخاص بك |
+
+---
+
+## ⚡ التشغيل السريع (3 خطوات)
+
+1. حمّل ملف **`Mira-2.0.0-Windows-x64.zip`** من صفحة **[Releases](https://github.com/AboElsid/mira-desktop/releases/latest)** وفكّ الضغط كاملًا في مجلد واحد.
+2. شغّل **`Mira.exe`** واختار مصدر الصوت (**ديسكورد** أو **صوت الجهاز كله** أو **الميكروفون**).
+3. اختار **جوجل عبر Chrome** (أو **ميرا المحلي**) واضغط **ابدأي الكتابة** (أو `F9`).
+
+---
+
+## ⌨️ اختصارات الكيبورد
+
+| الاختصار | الوظيفة |
+| :--- | :--- |
+| `F9` أو `Ctrl + Shift + M` | بدء / إيقاف الكتابة |
+| `Ctrl + M` | تفعيل / إلغاء وضع الشريط العائم (Overlay) |
+| `Ctrl + D` | تبديل الوضع الليلي / النهاري |
+| `Ctrl + F` | البحث داخل الكلام المكتوب |
+| `Ctrl + +` / `Ctrl + -` | تكبير / تصغير حجم الخط |
+
+</div>
+
+---
+
+## 🛠️ Build from Source
+
+Mira Desktop is built with **C# / WPF on .NET 8** for Windows 11 x64.
+
+- **Audio Capture:** WASAPI Process Loopback (Discord process tree), WASAPI System Render Loopback, and default Windows Microphone capture.
+- **Speech Engines:** On-device Moonshine ONNX runtime, headless Chrome/Edge Web Speech WebSocket bridge (with auto-recovery watchdog & draft rescue), and Azure Cognitive Services Speech SDK.
+
+### Prerequisites
+- Windows 10/11 (x64)
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+
+### Build & Publish
 ```powershell
-powershell -ExecutionPolicy Bypass -File desktop\fetch-runtime.ps1
-dotnet publish desktop\Mira.Desktop.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o desktop\dist\Mira-Windows-x64
+# 1. Fetch native Moonshine / ONNX runtime libraries
+powershell -ExecutionPolicy Bypass -File fetch-runtime.ps1
+
+# 2. Build self-contained single-file Windows x64 executable
+dotnet publish Mira.Desktop.csproj -c Release -r win-x64 --self-contained true `
+  -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true `
+  -p:DebugType=None -p:DebugSymbols=false -o dist\Mira-Windows-x64
 ```
+
+### Run Automated Verification
+```powershell
+dotnet build tests\Mira.Desktop.Tests.csproj -c Release
+tests\bin\Release\net8.0-windows\Mira.Desktop.Tests.exe cloud
+tests\bin\Release\net8.0-windows\Mira.Desktop.Tests.exe capture
+tests\bin\Release\net8.0-windows\Mira.Desktop.Tests.exe ui preview.png
+```
+
+---
+
+<div align="center">
+
+Made with 💚 for effortless live Arabic & English captions on Windows.
+
+</div>
