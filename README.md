@@ -7,14 +7,14 @@
 ### كتابة فورية ذكية للمحادثات والصوت على ويندوز 11 — تطوير **Dr.AD - AD STUDIO**
 
 [![Release](https://img.shields.io/github/v/release/AboElsid/mira-desktop?style=for-the-badge&color=FF334B&labelColor=1E0D11&logo=github)](https://github.com/AboElsid/mira-desktop/releases/latest)
-[![Platform](https://img.shields.io/badge/Windows_11-x64-2D141A?style=for-the-badge&logo=windows&logoColor=FF334B)](https://github.com/AboElsid/mira-desktop/releases/latest)
+[![Platform](https://img.shields.io/badge/Windows_11_%7C_Android_11+-2D141A?style=for-the-badge&logo=windows&logoColor=FF334B)](https://github.com/AboElsid/mira-desktop/releases/latest)
 [![.NET 8](https://img.shields.io/badge/.NET_8-WPF-1E0D11?style=for-the-badge&logo=dotnet&logoColor=FF334B)](#build-from-source)
 [![Languages](https://img.shields.io/badge/ARABIC_%7C_ENGLISH-B91C1C?style=for-the-badge)](#محركات-الكتابة)
 [![Studio](https://img.shields.io/badge/Dr.AD-AD_STUDIO-FF334B?style=for-the-badge&labelColor=161012)](https://github.com/AboElsid/mira-desktop)
 
 <br />
 
-**[⬇️ تحميل أحدث نسخة جاهزة (Mira v2.1.0 — Windows x64)](https://github.com/AboElsid/mira-desktop/releases/latest)** · **[🔐 التحقق من سلامة الملفات (SHA-256)](#-الشفافية-والأمان-والتحقق-من-الملفات-sha-256)**
+**[⬇️ تحميل نسخة ويندوز (v2.1.0 x64)](https://github.com/AboElsid/mira-desktop/releases/latest)** · **[📱 تحميل نسخة أندرويد (v2.1.0 APK)](https://github.com/AboElsid/mira-desktop/releases/latest)** · **[🔐 التحقق (SHA-256)](#-الشفافية-والأمان-والتحقق-من-الملفات-sha-256)**
 
 <br />
 
@@ -72,6 +72,7 @@
 | :--- | :--- |
 | **`Mira-2.1.0-Windows-x64.zip`** | `E3FA68F264AC7B7ACC6CF3795F2B91C641A6781F6A4762033C4C11AAF960DD68` |
 | **`Mira.exe`** | `B1A5E9E9AB29CE02A43321402900ABC5FEEB9AAEDCAABA17A3DB72409B8E89AB` |
+| **`Mira-2.1.0-Android.apk`** | `DFD55AD44FCDC00445AB82757D4FD806B05F32961ED6CECCCA6B6D1AF2328502` |
 
 ملف البصمات متاح أيضًا في [SHA256SUMS.txt](SHA256SUMS.txt) ومرفق مع صفحة الـ Release.
 
@@ -100,11 +101,16 @@ Get-FileHash .\Mira.exe -Algorithm SHA256
 
 ---
 
-## ⚡ التشغيل السريع (3 خطوات)
+## ⚡ التشغيل السريع
 
+### 💻 على ويندوز 11
 1. حمّل ملف **`Mira-2.1.0-Windows-x64.zip`** من صفحة **[Releases](https://github.com/AboElsid/mira-desktop/releases/latest)** وفكّ الضغط كاملًا في مجلد واحد.
 2. شغّل **`Mira.exe`** واختار مصدر الصوت (**ديسكورد** أو **صوت الجهاز كله** أو **الميكروفون**).
 3. اختار **جوجل عبر Chrome** (أو **ميرا المحلي**) واضغط **ابدأي الكتابة** (أو `F9`).
+
+### 📱 على أندرويد (Android 11+)
+1. حمّل ملف **`Mira-2.1.0-Android.apk`** من صفحة **[Releases](https://github.com/AboElsid/mira-desktop/releases/latest)** وثبّته على هاتفك.
+2. افتح **ميرا**، اسمح بالميكروفون، واختار الوضع (**صوت ونص**، **النص فقط**، أو **الصوت فقط**) مع فلترة الضوضاء والكتابة الفورية بالعربي أوفلاين.
 
 ---
 
