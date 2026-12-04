@@ -2,19 +2,19 @@
 
 <img src="assets/icon.png" alt="Mira Desktop Icon" width="108" />
 
-# ميرا للكمبيوتر · Mira Desktop
+# ميرا · Mira Live
 
 ### كتابة فورية ذكية للمحادثات والصوت على ويندوز 11 — تطوير **Dr.AD - AD STUDIO**
 
-[![Release](https://img.shields.io/github/v/release/AboElsid/mira-desktop?style=for-the-badge&color=FF334B&labelColor=1E0D11&logo=github)](https://github.com/AboElsid/mira-desktop/releases/latest)
-[![Platform](https://img.shields.io/badge/Windows_11_%7C_Android_11+-2D141A?style=for-the-badge&logo=windows&logoColor=FF334B)](https://github.com/AboElsid/mira-desktop/releases/latest)
+[![Release](https://img.shields.io/github/v/release/AboElsid/mira-live?style=for-the-badge&color=FF334B&labelColor=1E0D11&logo=github)](https://github.com/AboElsid/mira-live/releases/latest)
+[![Platform](https://img.shields.io/badge/Windows_11_%7C_Android_11+-2D141A?style=for-the-badge&logo=windows&logoColor=FF334B)](https://github.com/AboElsid/mira-live/releases/latest)
 [![.NET 8](https://img.shields.io/badge/.NET_8-WPF-1E0D11?style=for-the-badge&logo=dotnet&logoColor=FF334B)](#build-from-source)
 [![Languages](https://img.shields.io/badge/ARABIC_%7C_ENGLISH-B91C1C?style=for-the-badge)](#محركات-الكتابة)
-[![Studio](https://img.shields.io/badge/Dr.AD-AD_STUDIO-FF334B?style=for-the-badge&labelColor=161012)](https://github.com/AboElsid/mira-desktop)
+[![Studio](https://img.shields.io/badge/Dr.AD-AD_STUDIO-FF334B?style=for-the-badge&labelColor=161012)](https://github.com/AboElsid/mira-live)
 
 <br />
 
-**[⬇️ تحميل نسخة ويندوز (v2.1.0 x64)](https://github.com/AboElsid/mira-desktop/releases/latest)** · **[📱 تحميل نسخة أندرويد (v2.1.0 APK)](https://github.com/AboElsid/mira-desktop/releases/latest)** · **[🔐 التحقق (SHA-256)](#-الشفافية-والأمان-والتحقق-من-الملفات-sha-256)**
+**[⬇️ تحميل نسخة ويندوز (v2.1.0 x64)](https://github.com/AboElsid/mira-live/releases/latest)** · **[📱 تحميل نسخة أندرويد (v2.1.0 APK)](https://github.com/AboElsid/mira-live/releases/latest)** · **[🔐 التحقق (SHA-256)](#-الشفافية-والأمان-والتحقق-من-الملفات-sha-256)**
 
 <br />
 
@@ -104,12 +104,12 @@ Get-FileHash .\Mira.exe -Algorithm SHA256
 ## ⚡ التشغيل السريع
 
 ### 💻 على ويندوز 11
-1. حمّل ملف **`Mira-2.1.0-Windows-x64.zip`** من صفحة **[Releases](https://github.com/AboElsid/mira-desktop/releases/latest)** وفكّ الضغط كاملًا في مجلد واحد.
+1. حمّل ملف **`Mira-2.1.0-Windows-x64.zip`** من صفحة **[Releases](https://github.com/AboElsid/mira-live/releases/latest)** وفكّ الضغط كاملًا في مجلد واحد.
 2. شغّل **`Mira.exe`** واختار مصدر الصوت (**ديسكورد** أو **صوت الجهاز كله** أو **الميكروفون**).
 3. اختار **جوجل عبر Chrome** (أو **ميرا المحلي**) واضغط **ابدأي الكتابة** (أو `F9`).
 
 ### 📱 على أندرويد (Android 11+)
-1. حمّل ملف **`Mira-2.1.0-Android.apk`** من صفحة **[Releases](https://github.com/AboElsid/mira-desktop/releases/latest)** وثبّته على هاتفك.
+1. حمّل ملف **`Mira-2.1.0-Android.apk`** من صفحة **[Releases](https://github.com/AboElsid/mira-live/releases/latest)** وثبّته على هاتفك.
 2. افتح **ميرا**، اسمح بالميكروفون، واختار الوضع (**صوت ونص**، **النص فقط**، أو **الصوت فقط**) مع فلترة الضوضاء والكتابة الفورية بالعربي أوفلاين.
 
 ---
